@@ -16,12 +16,17 @@
     --text-body: #d8cdb8;
     --text-muted: #8aaa90;
   }
+
 {
 box-sizing: border-box;
 margin: 0;
 padding: 0;
 }
+
 body {
+min-height: 100vh;
+display: flex;
+flex-direction: column;
 background: var(--green-deep);
 color: var(--text-body);
 font-family: 'EB Garamond', Georgia, serif;
@@ -35,7 +40,7 @@ padding: 0 2.5rem;
 display: flex;
 align-items: center;
 justify-content: space-between;
-height: 64px;
+min-height: 64px;
 position: sticky;
 top: 0;
 z-index: 100;
@@ -59,6 +64,7 @@ font-size: 12px;
 font-weight: 600;
 color: var(--green-deep);
 letter-spacing: 1px;
+flex-shrink: 0;
 }
 .nav-title {
 font-family: 'Cinzel', serif;
@@ -119,26 +125,38 @@ background: var(--gold);
 margin: 1.5rem auto 0;
 }
 .chronicles-section {
-max-width: 1000px;
+width: 100%;
+max-width: 1280px;
 margin: 0 auto;
 padding: 4rem 2.5rem;
+flex: 1;
 }
 .chronicles-grid {
 display: grid;
-grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+grid-template-columns: repeat(3, minmax(0, 1fr));
 gap: 1.5rem;
 }
 .chronicle-card {
+min-height: 180px;
 background: var(--green-mid);
-border: 0.5px solid var(--green-accent);
-padding: 1.75rem;
-transition: border-color .2s, background .2s;
+border: 1px solid var(--green-accent);
+padding: 1.5rem;
+display: flex;
+flex-direction: column;
 text-decoration: none;
-display: block;
+transition: border-color .2s, background .2s, transform .2s;
 }
 .chronicle-card:hover {
 border-color: var(--gold);
 background: var(--green-rich);
+transform: translateY(-2px);
+}
+.chronicle-card:focus-visible,
+.back-link:focus-visible,
+.nav-links a:focus-visible,
+.nav-logo:focus-visible {
+outline: 2px solid var(--gold);
+outline-offset: 4px;
 }
 .chronicle-vol {
 font-family: 'Cinzel', serif;
@@ -146,7 +164,7 @@ font-size: 10px;
 letter-spacing: 2px;
 text-transform: uppercase;
 color: var(--gold);
-margin-bottom: .4rem;
+margin-bottom: .6rem;
 }
 .chronicle-title {
 font-family: 'Cormorant Garamond', Georgia, serif;
@@ -159,28 +177,17 @@ margin-bottom: .5rem;
 .chronicle-desc {
 font-size: 15px;
 color: var(--text-muted);
-line-height: 1.65;
+line-height: 1.6;
 font-style: italic;
 }
 .chronicle-read {
+margin-top: auto;
+padding-top: 1rem;
 font-family: 'Cinzel', serif;
 font-size: 10px;
 letter-spacing: 1.5px;
 text-transform: uppercase;
 color: var(--gold);
-display: flex;
-align-items: center;
-gap: 6px;
-margin-top: 1rem;
-}
-.chronicle-read svg {
-width: 12px;
-height: 12px;
-stroke: var(--gold);
-fill: none;
-stroke-width: 2.5;
-stroke-linecap: round;
-stroke-linejoin: round;
 }
 .back-link {
 display: inline-block;
@@ -210,25 +217,54 @@ font-family: 'Cinzel', serif;
 font-size: 11px;
 color: var(--green-accent);
 }
-media (max-width: 680px) {
+@media (max-width: 900px) {
+.chronicles-grid {
+grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+}
+@media (max-width: 600px) {
 nav {
-padding: 0 1.25rem;
+padding: .75rem 1.25rem;
+align-items: flex-start;
+gap: .75rem;
+flex-direction: column;
 }
 .nav-links {
-gap: 1rem;
+  width: 100%;
+  gap: .75rem 1rem;
+  flex-wrap: wrap;
 }
+
 .nav-links a {
-font-size: 10px;
+  font-size: 10px;
 }
+
+.nav-title {
+  font-size: 11px;
+  letter-spacing: 1px;
+}
+
 .page-header {
-padding: 3.5rem 1.25rem;
+  padding: 3.5rem 1.25rem;
 }
+
 .chronicles-section {
-padding: 3rem 1.25rem;
+  padding: 2.5rem 1.25rem;
 }
+
+.chronicles-grid {
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+
+.chronicle-card {
+  min-height: 150px;
+}
+
 footer {
-padding: 1.5rem 1.25rem;
+  padding: 1.5rem 1.25rem;
 }
+
 }
 </style>
 </head>
@@ -239,26 +275,82 @@ padding: 1.5rem 1.25rem;
     <span class="nav-title">The Remnant Chronicles</span>
   </a>
   <div class="nav-links">
-    <a href="index.html">The Writings</a>
+    <a href="the-chronicles.html" class="active">The Writings</a>
     <a href="services.html">Services</a>
     <a href="about.html">About</a>
     <a href="contact.html">Contact</a>
   </div>
 </nav>
 <header class="page-header">
-  <div class="page-eyebrow">The Writings</div>
+  <div class="page-eyebrow">The Second Watch</div>
   <h1>The Second Watch</h1>
-  <p>The next collection of chronicles</p>
+  <p>Sixty topics in the second collection</p>
   <div class="header-rule"></div>
 </header>
 <main class="chronicles-section">
   <div class="chronicles-grid">
-    <div class="chronicle-card">
-      <div class="chronicle-title">Stay Tuned</div>
-      <div class="chronicle-desc">Chronicles are coming soon.</div>
-    </div>
+    <a href="coming-soon.html" class="chronicle-card"><div class="chronicle-vol">Vol. I</div><div class="chronicle-title">Topic title coming soon</div><div class="chronicle-desc">Subtitle coming soon.</div><div class="chronicle-read">Coming Soon →</div></a>
+    <a href="coming-soon.html" class="chronicle-card"><div class="chronicle-vol">Vol. II</div><div class="chronicle-title">Topic title coming soon</div><div class="chronicle-desc">Subtitle coming soon.</div><div class="chronicle-read">Coming Soon →</div></a>
+    <a href="coming-soon.html" class="chronicle-card"><div class="chronicle-vol">Vol. III</div><div class="chronicle-title">Topic title coming soon</div><div class="chronicle-desc">Subtitle coming soon.</div><div class="chronicle-read">Coming Soon →</div></a>
+    <a href="coming-soon.html" class="chronicle-card"><div class="chronicle-vol">Vol. IV</div><div class="chronicle-title">Topic title coming soon</div><div class="chronicle-desc">Subtitle coming soon.</div><div class="chronicle-read">Coming Soon →</div></a>
+    <a href="coming-soon.html" class="chronicle-card"><div class="chronicle-vol">Vol. V</div><div class="chronicle-title">Topic title coming soon</div><div class="chronicle-desc">Subtitle coming soon.</div><div class="chronicle-read">Coming Soon →</div></a>
+    <a href="coming-soon.html" class="chronicle-card"><div class="chronicle-vol">Vol. VI</div><div class="chronicle-title">Topic title coming soon</div><div class="chronicle-desc">Subtitle coming soon.</div><div class="chronicle-read">Coming Soon →</div></a>
+    <a href="coming-soon.html" class="chronicle-card"><div class="chronicle-vol">Vol. VII</div><div class="chronicle-title">Topic title coming soon</div><div class="chronicle-desc">Subtitle coming soon.</div><div class="chronicle-read">Coming Soon →</div></a>
+    <a href="coming-soon.html" class="chronicle-card"><div class="chronicle-vol">Vol. VIII</div><div class="chronicle-title">Topic title coming soon</div><div class="chronicle-desc">Subtitle coming soon.</div><div class="chronicle-read">Coming Soon →</div></a>
+    <a href="coming-soon.html" class="chronicle-card"><div class="chronicle-vol">Vol. IX</div><div class="chronicle-title">Topic title coming soon</div><div class="chronicle-desc">Subtitle coming soon.</div><div class="chronicle-read">Coming Soon →</div></a>
+    <a href="coming-soon.html" class="chronicle-card"><div class="chronicle-vol">Vol. X</div><div class="chronicle-title">Topic title coming soon</div><div class="chronicle-desc">Subtitle coming soon.</div><div class="chronicle-read">Coming Soon →</div></a>
+    <a href="coming-soon.html" class="chronicle-card"><div class="chronicle-vol">Vol. XI</div><div class="chronicle-title">Topic title coming soon</div><div class="chronicle-desc">Subtitle coming soon.</div><div class="chronicle-read">Coming Soon →</div></a>
+    <a href="coming-soon.html" class="chronicle-card"><div class="chronicle-vol">Vol. XII</div><div class="chronicle-title">Topic title coming soon</div><div class="chronicle-desc">Subtitle coming soon.</div><div class="chronicle-read">Coming Soon →</div></a>
+    <a href="coming-soon.html" class="chronicle-card"><div class="chronicle-vol">Vol. XIII</div><div class="chronicle-title">Topic title coming soon</div><div class="chronicle-desc">Subtitle coming soon.</div><div class="chronicle-read">Coming Soon →</div></a>
+    <a href="coming-soon.html" class="chronicle-card"><div class="chronicle-vol">Vol. XIV</div><div class="chronicle-title">Topic title coming soon</div><div class="chronicle-desc">Subtitle coming soon.</div><div class="chronicle-read">Coming Soon →</div></a>
+    <a href="coming-soon.html" class="chronicle-card"><div class="chronicle-vol">Vol. XV</div><div class="chronicle-title">Topic title coming soon</div><div class="chronicle-desc">Subtitle coming soon.</div><div class="chronicle-read">Coming Soon →</div></a>
+    <a href="coming-soon.html" class="chronicle-card"><div class="chronicle-vol">Vol. XVI</div><div class="chronicle-title">Topic title coming soon</div><div class="chronicle-desc">Subtitle coming soon.</div><div class="chronicle-read">Coming Soon →</div></a>
+    <a href="coming-soon.html" class="chronicle-card"><div class="chronicle-vol">Vol. XVII</div><div class="chronicle-title">Topic title coming soon</div><div class="chronicle-desc">Subtitle coming soon.</div><div class="chronicle-read">Coming Soon →</div></a>
+    <a href="coming-soon.html" class="chronicle-card"><div class="chronicle-vol">Vol. XVIII</div><div class="chronicle-title">Topic title coming soon</div><div class="chronicle-desc">Subtitle coming soon.</div><div class="chronicle-read">Coming Soon →</div></a>
+    <a href="coming-soon.html" class="chronicle-card"><div class="chronicle-vol">Vol. XIX</div><div class="chronicle-title">Topic title coming soon</div><div class="chronicle-desc">Subtitle coming soon.</div><div class="chronicle-read">Coming Soon →</div></a>
+    <a href="coming-soon.html" class="chronicle-card"><div class="chronicle-vol">Vol. XX</div><div class="chronicle-title">Topic title coming soon</div><div class="chronicle-desc">Subtitle coming soon.</div><div class="chronicle-read">Coming Soon →</div></a>
+    <a href="coming-soon.html" class="chronicle-card"><div class="chronicle-vol">Vol. XXI</div><div class="chronicle-title">Topic title coming soon</div><div class="chronicle-desc">Subtitle coming soon.</div><div class="chronicle-read">Coming Soon →</div></a>
+    <a href="coming-soon.html" class="chronicle-card"><div class="chronicle-vol">Vol. XXII</div><div class="chronicle-title">Topic title coming soon</div><div class="chronicle-desc">Subtitle coming soon.</div><div class="chronicle-read">Coming Soon →</div></a>
+    <a href="coming-soon.html" class="chronicle-card"><div class="chronicle-vol">Vol. XXIII</div><div class="chronicle-title">Topic title coming soon</div><div class="chronicle-desc">Subtitle coming soon.</div><div class="chronicle-read">Coming Soon →</div></a>
+    <a href="coming-soon.html" class="chronicle-card"><div class="chronicle-vol">Vol. XXIV</div><div class="chronicle-title">Topic title coming soon</div><div class="chronicle-desc">Subtitle coming soon.</div><div class="chronicle-read">Coming Soon →</div></a>
+    <a href="coming-soon.html" class="chronicle-card"><div class="chronicle-vol">Vol. XXV</div><div class="chronicle-title">Topic title coming soon</div><div class="chronicle-desc">Subtitle coming soon.</div><div class="chronicle-read">Coming Soon →</div></a>
+    <a href="coming-soon.html" class="chronicle-card"><div class="chronicle-vol">Vol. XXVI</div><div class="chronicle-title">Topic title coming soon</div><div class="chronicle-desc">Subtitle coming soon.</div><div class="chronicle-read">Coming Soon →</div></a>
+    <a href="coming-soon.html" class="chronicle-card"><div class="chronicle-vol">Vol. XXVII</div><div class="chronicle-title">Topic title coming soon</div><div class="chronicle-desc">Subtitle coming soon.</div><div class="chronicle-read">Coming Soon →</div></a>
+    <a href="coming-soon.html" class="chronicle-card"><div class="chronicle-vol">Vol. XXVIII</div><div class="chronicle-title">Topic title coming soon</div><div class="chronicle-desc">Subtitle coming soon.</div><div class="chronicle-read">Coming Soon →</div></a>
+    <a href="coming-soon.html" class="chronicle-card"><div class="chronicle-vol">Vol. XXIX</div><div class="chronicle-title">Topic title coming soon</div><div class="chronicle-desc">Subtitle coming soon.</div><div class="chronicle-read">Coming Soon →</div></a>
+    <a href="coming-soon.html" class="chronicle-card"><div class="chronicle-vol">Vol. XXX</div><div class="chronicle-title">Topic title coming soon</div><div class="chronicle-desc">Subtitle coming soon.</div><div class="chronicle-read">Coming Soon →</div></a>
+    <a href="coming-soon.html" class="chronicle-card"><div class="chronicle-vol">Vol. XXXI</div><div class="chronicle-title">Topic title coming soon</div><div class="chronicle-desc">Subtitle coming soon.</div><div class="chronicle-read">Coming Soon →</div></a>
+    <a href="coming-soon.html" class="chronicle-card"><div class="chronicle-vol">Vol. XXXII</div><div class="chronicle-title">Topic title coming soon</div><div class="chronicle-desc">Subtitle coming soon.</div><div class="chronicle-read">Coming Soon →</div></a>
+    <a href="coming-soon.html" class="chronicle-card"><div class="chronicle-vol">Vol. XXXIII</div><div class="chronicle-title">Topic title coming soon</div><div class="chronicle-desc">Subtitle coming soon.</div><div class="chronicle-read">Coming Soon →</div></a>
+    <a href="coming-soon.html" class="chronicle-card"><div class="chronicle-vol">Vol. XXXIV</div><div class="chronicle-title">Topic title coming soon</div><div class="chronicle-desc">Subtitle coming soon.</div><div class="chronicle-read">Coming Soon →</div></a>
+    <a href="coming-soon.html" class="chronicle-card"><div class="chronicle-vol">Vol. XXXV</div><div class="chronicle-title">Topic title coming soon</div><div class="chronicle-desc">Subtitle coming soon.</div><div class="chronicle-read">Coming Soon →</div></a>
+    <a href="coming-soon.html" class="chronicle-card"><div class="chronicle-vol">Vol. XXXVI</div><div class="chronicle-title">Topic title coming soon</div><div class="chronicle-desc">Subtitle coming soon.</div><div class="chronicle-read">Coming Soon →</div></a>
+    <a href="coming-soon.html" class="chronicle-card"><div class="chronicle-vol">Vol. XXXVII</div><div class="chronicle-title">Topic title coming soon</div><div class="chronicle-desc">Subtitle coming soon.</div><div class="chronicle-read">Coming Soon →</div></a>
+    <a href="coming-soon.html" class="chronicle-card"><div class="chronicle-vol">Vol. XXXVIII</div><div class="chronicle-title">Topic title coming soon</div><div class="chronicle-desc">Subtitle coming soon.</div><div class="chronicle-read">Coming Soon →</div></a>
+    <a href="coming-soon.html" class="chronicle-card"><div class="chronicle-vol">Vol. XXXIX</div><div class="chronicle-title">Topic title coming soon</div><div class="chronicle-desc">Subtitle coming soon.</div><div class="chronicle-read">Coming Soon →</div></a>
+    <a href="coming-soon.html" class="chronicle-card"><div class="chronicle-vol">Vol. XL</div><div class="chronicle-title">Topic title coming soon</div><div class="chronicle-desc">Subtitle coming soon.</div><div class="chronicle-read">Coming Soon →</div></a>
+    <a href="coming-soon.html" class="chronicle-card"><div class="chronicle-vol">Vol. XLI</div><div class="chronicle-title">Topic title coming soon</div><div class="chronicle-desc">Subtitle coming soon.</div><div class="chronicle-read">Coming Soon →</div></a>
+    <a href="coming-soon.html" class="chronicle-card"><div class="chronicle-vol">Vol. XLII</div><div class="chronicle-title">Topic title coming soon</div><div class="chronicle-desc">Subtitle coming soon.</div><div class="chronicle-read">Coming Soon →</div></a>
+    <a href="coming-soon.html" class="chronicle-card"><div class="chronicle-vol">Vol. XLIII</div><div class="chronicle-title">Topic title coming soon</div><div class="chronicle-desc">Subtitle coming soon.</div><div class="chronicle-read">Coming Soon →</div></a>
+    <a href="coming-soon.html" class="chronicle-card"><div class="chronicle-vol">Vol. XLIV</div><div class="chronicle-title">Topic title coming soon</div><div class="chronicle-desc">Subtitle coming soon.</div><div class="chronicle-read">Coming Soon →</div></a>
+    <a href="coming-soon.html" class="chronicle-card"><div class="chronicle-vol">Vol. XLV</div><div class="chronicle-title">Topic title coming soon</div><div class="chronicle-desc">Subtitle coming soon.</div><div class="chronicle-read">Coming Soon →</div></a>
+    <a href="coming-soon.html" class="chronicle-card"><div class="chronicle-vol">Vol. XLVI</div><div class="chronicle-title">Topic title coming soon</div><div class="chronicle-desc">Subtitle coming soon.</div><div class="chronicle-read">Coming Soon →</div></a>
+    <a href="coming-soon.html" class="chronicle-card"><div class="chronicle-vol">Vol. XLVII</div><div class="chronicle-title">Topic title coming soon</div><div class="chronicle-desc">Subtitle coming soon.</div><div class="chronicle-read">Coming Soon →</div></a>
+    <a href="coming-soon.html" class="chronicle-card"><div class="chronicle-vol">Vol. XLVIII</div><div class="chronicle-title">Topic title coming soon</div><div class="chronicle-desc">Subtitle coming soon.</div><div class="chronicle-read">Coming Soon →</div></a>
+    <a href="coming-soon.html" class="chronicle-card"><div class="chronicle-vol">Vol. XLIX</div><div class="chronicle-title">Topic title coming soon</div><div class="chronicle-desc">Subtitle coming soon.</div><div class="chronicle-read">Coming Soon →</div></a>
+    <a href="coming-soon.html" class="chronicle-card"><div class="chronicle-vol">Vol. L</div><div class="chronicle-title">Topic title coming soon</div><div class="chronicle-desc">Subtitle coming soon.</div><div class="chronicle-read">Coming Soon →</div></a>
+    <a href="coming-soon.html" class="chronicle-card"><div class="chronicle-vol">Vol. LI</div><div class="chronicle-title">Topic title coming soon</div><div class="chronicle-desc">Subtitle coming soon.</div><div class="chronicle-read">Coming Soon →</div></a>
+    <a href="coming-soon.html" class="chronicle-card"><div class="chronicle-vol">Vol. LII</div><div class="chronicle-title">Topic title coming soon</div><div class="chronicle-desc">Subtitle coming soon.</div><div class="chronicle-read">Coming Soon →</div></a>
+    <a href="coming-soon.html" class="chronicle-card"><div class="chronicle-vol">Vol. LIII</div><div class="chronicle-title">Topic title coming soon</div><div class="chronicle-desc">Subtitle coming soon.</div><div class="chronicle-read">Coming Soon →</div></a>
+    <a href="coming-soon.html" class="chronicle-card"><div class="chronicle-vol">Vol. LIV</div><div class="chronicle-title">Topic title coming soon</div><div class="chronicle-desc">Subtitle coming soon.</div><div class="chronicle-read">Coming Soon →</div></a>
+    <a href="coming-soon.html" class="chronicle-card"><div class="chronicle-vol">Vol. LV</div><div class="chronicle-title">Topic title coming soon</div><div class="chronicle-desc">Subtitle coming soon.</div><div class="chronicle-read">Coming Soon →</div></a>
+    <a href="coming-soon.html" class="chronicle-card"><div class="chronicle-vol">Vol. LVI</div><div class="chronicle-title">Topic title coming soon</div><div class="chronicle-desc">Subtitle coming soon.</div><div class="chronicle-read">Coming Soon →</div></a>
+    <a href="coming-soon.html" class="chronicle-card"><div class="chronicle-vol">Vol. LVII</div><div class="chronicle-title">Topic title coming soon</div><div class="chronicle-desc">Subtitle coming soon.</div><div class="chronicle-read">Coming Soon →</div></a>
+    <a href="coming-soon.html" class="chronicle-card"><div class="chronicle-vol">Vol. LVIII</div><div class="chronicle-title">Topic title coming soon</div><div class="chronicle-desc">Subtitle coming soon.</div><div class="chronicle-read">Coming Soon →</div></a>
+    <a href="coming-soon.html" class="chronicle-card"><div class="chronicle-vol">Vol. LIX</div><div class="chronicle-title">Topic title coming soon</div><div class="chronicle-desc">Subtitle coming soon.</div><div class="chronicle-read">Coming Soon →</div></a>
+    <a href="coming-soon.html" class="chronicle-card"><div class="chronicle-vol">Vol. LX</div><div class="chronicle-title">Topic title coming soon</div><div class="chronicle-desc">Subtitle coming soon.</div><div class="chronicle-read">Coming Soon →</div></a>
   </div>
-  <a href="the-chronicles.html" class="back-link">Back to Collections</a>
+<a href="the-chronicles.html" class="back-link">Back to Collections</a>
 </main>
 <footer>
   <div class="footer-copy">© The Remnant Chronicles · Jimey Grant</div>
